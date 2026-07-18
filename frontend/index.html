@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Adventure</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="page">
+
+        <header class="title-block">
+            <span class="eyebrow">a tale unwritten</span>
+            <h1>Text Adventure</h1>
+        </header>
+
+        <section id="setup" class="panel">
+            <label>
+                <span>Theme</span>
+                <input id="theme" placeholder="haunted school, cyberpunk city, cursed kingdom…">
+            </label>
+            <label>
+                <span>Your character</span>
+                <input id="character_name" placeholder="What shall you be called?">
+            </label>
+            <label>
+                <span>Opening scene</span>
+                <input id="opening_scene" placeholder="Where does your story begin?">
+            </label>
+            <button class="seal-btn" onclick="startGame()">
+                <span>Begin</span>
+            </button>
+        </section>
+
+        <section id="story" class="panel story-panel" aria-live="polite"></section>
+
+        <section id="play" class="play-row">
+            <input id="player_input" placeholder="What do you do?" onkeydown="if(event.key==='Enter') sendAction()">
+            <button id="sendBtn" class="seal-btn small" onclick="sendAction()">
+                <span>Send</span>
+            </button>
+        </section>
+
+        <section id="gameOver" class="panel game-over">
+            <p class="the-end">The story has ended</p>
+            <button class="seal-btn" onclick="location.reload()">
+                <span>Play Again</span>
+            </button>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

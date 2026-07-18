@@ -1,0 +1,213 @@
+:root {
+    --ink: #17130f;
+    --ink-deep: #100d0a;
+    --parchment: #ece0c2;
+    --parchment-dim: #ddcfa8;
+    --text-dark: #2b2118;
+    --gold: #b8933f;
+    --gold-bright: #d8b563;
+    --ember: #a4462f;
+    --line: rgba(43, 33, 24, 0.25);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% -10%, #2a2119 0%, var(--ink) 55%, var(--ink-deep) 100%);
+    color: var(--parchment);
+    font-family: 'EB Garamond', Georgia, serif;
+    display: flex;
+    justify-content: center;
+    padding: clamp(20px, 6vw, 56px) 16px 60px;
+}
+
+.page {
+    width: 100%;
+    max-width: 620px;
+}
+
+/* ---------- Title ---------- */
+
+.title-block {
+    text-align: center;
+    margin-bottom: clamp(24px, 5vw, 40px);
+}
+
+.eyebrow {
+    display: block;
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+    color: var(--gold-bright);
+    opacity: 0.85;
+    margin-bottom: 6px;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: clamp(2.2rem, 7vw, 3.4rem);
+    margin: 0;
+    letter-spacing: 0.02em;
+    color: var(--gold-bright);
+    text-shadow:
+        0 0 18px rgba(216, 181, 99, 0.35),
+        0 0 4px rgba(216, 181, 99, 0.4);
+    animation: flicker 5s ease-in-out infinite;
+}
+
+@keyframes flicker {
+    0%, 100% { text-shadow: 0 0 18px rgba(216, 181, 99, 0.35), 0 0 4px rgba(216, 181, 99, 0.4); }
+    45%      { text-shadow: 0 0 24px rgba(216, 181, 99, 0.5), 0 0 6px rgba(216, 181, 99, 0.55); }
+    50%      { text-shadow: 0 0 10px rgba(216, 181, 99, 0.2), 0 0 2px rgba(216, 181, 99, 0.25); }
+    55%      { text-shadow: 0 0 20px rgba(216, 181, 99, 0.4), 0 0 5px rgba(216, 181, 99, 0.45); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    h1 { animation: none; }
+}
+
+/* ---------- Panels ---------- */
+
+.panel {
+    background: linear-gradient(180deg, var(--parchment) 0%, var(--parchment-dim) 100%);
+    color: var(--text-dark);
+    border-radius: 4px;
+    padding: clamp(18px, 4vw, 28px);
+    box-shadow:
+        0 1px 0 rgba(255,255,255,0.4) inset,
+        0 12px 30px rgba(0,0,0,0.45);
+}
+
+#setup {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-dark);
+    opacity: 0.75;
+}
+
+input {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 1.05rem;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: rgba(255,255,255,0.35);
+    color: var(--text-dark);
+}
+
+input:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+    background: rgba(255,255,255,0.55);
+}
+
+input::placeholder {
+    color: rgba(43, 33, 24, 0.45);
+    font-style: italic;
+}
+
+/* ---------- Story panel ---------- */
+
+.story-panel {
+    margin-top: clamp(18px, 4vw, 28px);
+    min-height: 0;
+    white-space: pre-wrap;
+    font-size: clamp(1.02rem, 2.4vw, 1.15rem);
+    line-height: 1.75;
+    display: none;
+}
+
+.story-panel:not(:empty) {
+    display: block;
+}
+
+/* ---------- Play row ---------- */
+
+.play-row {
+    display: none;
+    gap: 10px;
+    margin-top: 16px;
+    flex-direction: column;
+}
+
+.play-row.active {
+    display: flex;
+}
+
+.play-row input {
+    flex: 1;
+}
+
+@media (min-width: 480px) {
+    .play-row {
+        flex-direction: row;
+    }
+}
+
+/* ---------- Buttons ---------- */
+
+.seal-btn {
+    align-self: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: 0.03em;
+    color: var(--parchment);
+    background: radial-gradient(circle at 35% 30%, #c0553a, var(--ember) 70%);
+    border: 1px solid rgba(0,0,0,0.3);
+    border-radius: 999px;
+    padding: 10px 30px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.seal-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.45);
+}
+
+.seal-btn:active {
+    transform: translateY(0);
+}
+
+.seal-btn.small {
+    padding: 10px 22px;
+    font-size: 1rem;
+}
+
+/* ---------- Game over ---------- */
+
+.game-over {
+    display: none;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.game-over.active {
+    display: block;
+}
+
+.the-end {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    margin: 0 0 16px;
+}
