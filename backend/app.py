@@ -7,7 +7,7 @@ import os
 
 load_dotenv()
 app = Flask(__name__)
-CORS(app)
+CORS(app, origins=["*"])
 
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 games = {}
