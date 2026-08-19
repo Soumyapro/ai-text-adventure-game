@@ -26,7 +26,7 @@ The goal was to understand how an LLM-based application is actually built end to
 ## Tech stack
 
 - **Backend:** Python, Flask, Flask-CORS, Flask-Limiter
-- **LLM:** Groq API (Llama 3.3 70B)
+- **LLM:** Groq API (openai/gpt-oss-120b)
 - **Frontend:** HTML, CSS, vanilla JavaScript — no frameworks
 - **Deployment:** Render (backend), GitHub Pages (frontend)
 
