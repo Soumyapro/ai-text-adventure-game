@@ -15,7 +15,7 @@ games = {}
 def get_response(messages):
     try:
         chat_completion = client.chat.completions.create(
-            model="qwen/qwen3.6-27b",
+            model="openai/gpt-oss-120b",
             messages=messages
         )
         return chat_completion.choices[0].message.content
