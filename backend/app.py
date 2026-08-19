@@ -15,7 +15,7 @@ games = {}
 def get_response(messages):
     try:
         chat_completion = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="qwen/qwen3.6-27b",
             messages=messages
         )
         return chat_completion.choices[0].message.content
